@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.8.1
+
+### Changed
+
+- Make /sit and /crawl executable as a server (datapacks). 
+  The command source is expected to be a player (`/execute as @p run sit`).
+
 ## v2.8.0
 
 ### Added
