@@ -154,10 +154,8 @@ object FSitMod : ModInitializer {
         }
 
         fun poseCommand(name: String, pose: ModPose) = command(name) {
-            requires(ServerCommandSource::isExecutedByPlayer)
-
             executes {
-                val player = source.player!!
+                val player = source.playerOrThrow
                 if (player.hasVehicle()) return@executes
 
                 if (player.isInPose()) player.resetPose()
