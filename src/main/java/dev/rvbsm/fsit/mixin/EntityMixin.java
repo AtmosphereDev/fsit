@@ -11,6 +11,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -22,7 +23,7 @@ public abstract class EntityMixin {
 	@Shadow
 	private World world;
 
-	@Shadow
+    @Shadow
 	public abstract boolean isOnGround();
 
 	@Shadow
@@ -34,13 +35,18 @@ public abstract class EntityMixin {
 	@Shadow
 	public abstract Vec3d getPos();
 
+    @Unique
+    private boolean lastSneaking;
+
 	@Inject(method = "setSneaking", at = @At(value = "HEAD"))
 	public void setSneaking(boolean sneaking, CallbackInfo ci) {
 		if (!this.isOnGround() || this.hasVehicle() || this.isSpectator()) return;
 
-		if ((Entity) (Object) this instanceof final PlayerEntity player && !sneaking)
+		if ((Entity) (Object) this instanceof final PlayerEntity player && this.lastSneaking && !sneaking)
 			if (FSitMod.isNeedSeat(player)) FSitMod.spawnSeat(player, this.world, this.getPos());
 			else FSitMod.addSneaked(player);
+
+        this.lastSneaking = sneaking;
 	}
 
 	@Environment(EnvType.SERVER)
