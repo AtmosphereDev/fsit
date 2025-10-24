@@ -1,5 +1,6 @@
 package dev.rvbsm.fsit.config
 
+import dev.rvbsm.fsit.serialization.migration.MigrationSchema
 import dev.rvbsm.fsit.serialization.migration.migrateTo
 import dev.rvbsm.fsit.serialization.migration.migrationKey
 import dev.rvbsm.fsit.serialization.migration.version
@@ -57,4 +58,6 @@ internal val configSchemas = setOf(
         "on_double_sneak.min_pitch" migrateTo "on_sneak.min_pitch",
         "on_double_sneak.delay" migrateTo "on_sneak.delay",
     ) version 2,
+
+    setOf<MigrationSchema.Migration>() version 3
 )
