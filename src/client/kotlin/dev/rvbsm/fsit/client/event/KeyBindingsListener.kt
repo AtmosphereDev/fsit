@@ -15,6 +15,9 @@ import kotlin.time.Duration.Companion.milliseconds
 private val sitKey = HybridKeyBinding(
     "key.fsit.sit",
     GLFW.GLFW_KEY_RIGHT_CONTROL,
+    //? if >=1.21.9 {
+    /*KeyBinding.Category.MISC,
+    *///?} else
     KeyBinding.MISC_CATEGORY,
     500.milliseconds,
     FSitModClient.sitMode::getValue,
@@ -23,6 +26,9 @@ private val sitKey = HybridKeyBinding(
 private val crawlKey = HybridKeyBinding(
     "key.fsit.crawl",
     GLFW.GLFW_KEY_RIGHT_ALT,
+    //? if >=1.21.9 {
+    /*KeyBinding.Category.MISC,
+    *///?} else
     KeyBinding.MISC_CATEGORY,
     500.milliseconds,
     FSitModClient.crawlMode::getValue,

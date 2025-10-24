@@ -18,6 +18,9 @@ public abstract class EntityMixin {
     public abstract boolean isSneaking();
 
     @Shadow
+    //? if >=1.21.9 {
+    /*public abstract Vec3d getEntityPos();
+     *///?} else
     public abstract Vec3d getPos();
 
     @Inject(method = "move", at = @At("TAIL"))

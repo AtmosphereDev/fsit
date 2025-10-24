@@ -107,6 +107,9 @@ public abstract class ServerPlayNetworkHandlerMixin implements RidingRequestHand
             }
 
             playerSneak.fsit$resetLastSneakTime();
+            //? if >=1.21.9 {
+            /^((PlayerPose) this.player).fsit$setPose(modPose, this.player.getEntityPos());
+            ^///?} else
             ((PlayerPose) this.player).fsit$setPose(modPose, this.player.getPos());
             return true;
         }
@@ -124,10 +127,16 @@ public abstract class ServerPlayNetworkHandlerMixin implements RidingRequestHand
         final double offsetX = -Math.sin(yawRadians) * 0.1;
         final double offsetZ = Math.cos(yawRadians) * 0.1;
 
+        //? if >=1.21.9 {
+        /^final Vec3d playerPos = this.player.getEntityPos();
+        ^///?} else
         final Vec3d playerPos = this.player.getPos();
         final Vec3d expectEmptyAt = playerPos.add(offsetX, 0.0, offsetZ);
         final Vec3d expectFullAt = playerPos.add(offsetX, crouchingDimensions.height(), offsetZ);
 
+        //? if >=1.21.9 {
+        /^final World world = this.player.getEntityWorld();
+        ^///?} else
         final World world = this.player.getWorld();
         return world.isSpaceEmpty(this.player, crawlingDimensions.getBoxAt(expectEmptyAt).contract(1.0e-6)) &&
             !world.isSpaceEmpty(this.player, crawlingDimensions.getBoxAt(expectFullAt).contract(1.0e-6));

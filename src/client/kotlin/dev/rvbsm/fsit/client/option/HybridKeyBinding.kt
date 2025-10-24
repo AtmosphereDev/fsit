@@ -12,6 +12,9 @@ import kotlin.time.Duration.Companion.milliseconds
 class HybridKeyBinding(
     id: String,
     code: Int,
+    //? if >=1.21.9 {
+    /*category: Category,
+    *///?} else
     category: String,
     private val duration: Duration,
     private val modeGetter: () -> KeyBindingMode,
