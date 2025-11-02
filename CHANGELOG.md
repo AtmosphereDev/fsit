@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.8.2
+
+### Fixed
+
+- [1.21.9]: Opening Social Interactions Screen caused a game crash. Thanks [#5](https://codeberg.org/rvbsm/fsit/issues/5)!
+
 ## v2.8.1
 
 ### Changed
