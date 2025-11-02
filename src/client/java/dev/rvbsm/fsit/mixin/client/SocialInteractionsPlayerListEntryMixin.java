@@ -85,19 +85,30 @@ public abstract class SocialInteractionsPlayerListEntryMixin extends ElementList
 
     @Inject(method = "render", at = @At("TAIL"))
     public void renderRestrictButtons(
-        DrawContext context,
-        int index,
-        int y,
-        int x,
-        int entryWidth,
-        int entryHeight,
-        int mouseX,
-        int mouseY,
-        boolean hovered,
-        float tickDelta,
-        CallbackInfo ci
+        CallbackInfo ci,
+        @Local(argsOnly = true) DrawContext context,
+        //? if <=1.21.8 {
+        @Local(argsOnly = true, ordinal = 1) int y,
+        @Local(argsOnly = true, ordinal = 2) int x,
+        @Local(argsOnly = true, ordinal = 3) int entryWidth,
+        @Local(argsOnly = true, ordinal = 4) int entryHeight,
+        @Local(argsOnly = true, ordinal = 5) int mouseX,
+        @Local(argsOnly = true, ordinal = 6) int mouseY,
+        //?} else {
+        /*@Local(argsOnly = true, ordinal = 0) int mouseX,
+        @Local(argsOnly = true, ordinal = 1) int mouseY,
+        *///?}
+        @Local(argsOnly = true) boolean hovered,
+        @Local(argsOnly = true) float tickDelta
     ) {
         if (this.restrictButton != null && this.allowButton != null) {
+            //? if >=1.21.9 {
+            /*final int x = this.getContentX();
+            final int y = this.getContentY();
+            final int entryWidth = this.getContentWidth();
+            final int entryHeight = this.getContentHeight();
+            *///?}
+
             final int offset = 24 * (buttons.size() - 1);
 
             this.restrictButton.setX(x + (entryWidth - this.restrictButton.getWidth() - 4) - offset);
