@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.8.3
+
+### Fixed
+
+- Offset the restrict button on Social Interactions Screen based on the amount of **visible** buttons.
+
 ## v2.8.2
 
 ### Fixed
@@ -27,13 +33,13 @@
 
 ### Fixed
 
-- (1.21.6+) Moving while crouching resulted in a player jiggering. Thanks [#3](https://codeberg.org/rvbsm/fsit/issues/3)!
+- [1.21.6] Moving while crouching resulted in a player jiggering. Thanks [#3](https://codeberg.org/rvbsm/fsit/issues/3)!
 
 ## v2.7.11
 
 ### Fixed
 
-- (1.21.6+) Sneaking didn't dismount riders off you. Thanks [#1](https://codeberg.org/rvbsm/fsit/issues/1)!
+- [1.21.6] Sneaking didn't dismount riders off you. Thanks [#1](https://codeberg.org/rvbsm/fsit/issues/1)!
 
 ## v2.7.10
 
@@ -69,14 +75,14 @@ No behaviour changes; internal changes only
 
 ### Changed
 
-- (1.20–1.21.1) Use barrier block to enforce crawling for non-modded players. Thanks [#49](https://github.com/rvbsm/fsit/issues/49)
+- [1.20..1.21.1] Use barrier block to enforce crawling for non-modded players. Thanks [#49](https://github.com/rvbsm/fsit/issues/49)
 - Do not try to load the configuration screen if YACL is not loaded
 
 ## v2.7.5-beta.1
 
 ### Changed
 
-- (1.20–1.21.1) Use barrier block to enforce crawling for non-modded players. Thanks [#49](https://github.com/rvbsm/fsit/issues/49)
+- [1.20..1.21.1] Use barrier block to enforce crawling for non-modded players. Thanks [#49](https://github.com/rvbsm/fsit/issues/49)
 
 ## v2.7.4
 

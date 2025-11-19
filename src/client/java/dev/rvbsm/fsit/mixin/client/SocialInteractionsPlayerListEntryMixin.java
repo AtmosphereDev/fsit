@@ -79,7 +79,7 @@ public abstract class SocialInteractionsPlayerListEntryMixin extends ElementList
             this.allowButton.setTooltip(Tooltip.of(this.allowButton.active ? ALLOW_BUTTON : DISABLED_BUTTON));
 
             buttons.add(this.restrictButton);
-            updateButtons(FSitModClient.isRestricted(uuid));
+            setAllowButtonVisible(FSitModClient.isRestricted(uuid));
         }
     }
 
@@ -109,7 +109,13 @@ public abstract class SocialInteractionsPlayerListEntryMixin extends ElementList
             final int entryHeight = this.getContentHeight();
             *///?}
 
-            final int offset = 24 * (buttons.size() - 1);
+            int visibleSize = 0;
+            for (final var button : this.buttons) {
+                if (button.visible) {
+                    visibleSize += 1;
+                }
+            }
+            final int offset = 24 * (visibleSize - 1);
 
             this.restrictButton.setX(x + (entryWidth - this.restrictButton.getWidth() - 4) - offset);
             this.restrictButton.setY(y + (entryHeight - this.restrictButton.getHeight()) / 2);
@@ -129,21 +135,22 @@ public abstract class SocialInteractionsPlayerListEntryMixin extends ElementList
     }
 
     @Unique
-    private void updateButtons(boolean isRestricted) {
-        this.restrictButton.visible = !isRestricted;
-        this.allowButton.visible = isRestricted;
-        this.buttons.set(2, isRestricted ? this.allowButton : this.restrictButton);
+    private void setAllowButtonVisible(boolean allowButtonVisible) {
+        this.allowButton.visible = allowButtonVisible;
+        this.restrictButton.visible = !allowButtonVisible;
+        final int index = this.buttons.indexOf(allowButtonVisible ? this.restrictButton : this.allowButton);
+        this.buttons.set(index, allowButtonVisible ? this.allowButton : this.restrictButton);
     }
 
     @Unique
     private void restrict(ButtonWidget button) {
         FSitModClient.restrictInteractionsFor(uuid);
-        this.updateButtons(true);
+        this.setAllowButtonVisible(true);
     }
 
     @Unique
     private void allow(ButtonWidget button) {
         FSitModClient.allowInteractionsFor(uuid);
-        this.updateButtons(false);
+        this.setAllowButtonVisible(false);
     }
 }
