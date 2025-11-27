@@ -21,6 +21,7 @@ import net.minecraft.command.argument.UuidArgumentType
 import net.minecraft.server.command.ServerCommandSource
 import net.minecraft.util.Identifier
 import java.util.UUID
+import java.util.function.Predicate
 
 abstract class CommandBuilder<S, B> where S : CommandSource, B : ArgumentBuilder<S, B> {
     abstract val builder: B
@@ -35,7 +36,7 @@ abstract class CommandBuilder<S, B> where S : CommandSource, B : ArgumentBuilder
     inline fun literal(name: String, literalBuilder: LiteralCommandBuilder<S>.() -> Unit = {}) =
         LiteralCommandBuilder<S>(name).apply(literalBuilder).also { children += it }
 
-    fun requires(requirement: (S) -> Boolean) = also { builder.requires(requirement) }
+    fun requires(requirement: Predicate<S>) = also { builder.requires(requirement) }
 
     inline infix fun executes(crossinline command: CommandContext<S>.() -> Unit) =
         also { builder.executes { command(it); Command.SINGLE_SUCCESS } }

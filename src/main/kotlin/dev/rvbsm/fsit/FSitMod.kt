@@ -8,7 +8,6 @@ import dev.rvbsm.fsit.api.event.PassedUseEntityCallback
 import dev.rvbsm.fsit.api.event.UpdatePoseCallback
 import dev.rvbsm.fsit.command.CommandBuilder
 import dev.rvbsm.fsit.command.command
-import dev.rvbsm.fsit.command.isGameMaster
 import dev.rvbsm.fsit.config.ModConfig
 import dev.rvbsm.fsit.config.configSchemas
 import dev.rvbsm.fsit.config.orDefault
@@ -50,6 +49,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking
 import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.server.MinecraftServer
+import net.minecraft.server.command.CommandManager
 import net.minecraft.server.command.ServerCommandSource
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
@@ -134,7 +134,10 @@ object FSitMod : ModInitializer {
 
     private fun registerCommands() {
         if (config.commands.root) command(MOD_ID) {
-            requires(ServerCommandSource::isGameMaster)
+            //? if <=1.21.10
+            requires { it.hasPermissionLevel(2) }
+            //? if >=1.21.11
+            /*requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK))*/
 
             literal("reload") executesSuspend {
                 config = configReader.read().orDefault()
