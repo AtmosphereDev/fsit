@@ -2,6 +2,8 @@
 
 ## v2.8.3
 
+**Mounts of Mayhem** drop
+
 ### Fixed
 
 - Offset the restrict button on Social Interactions Screen based on the amount of **visible** buttons.
