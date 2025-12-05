@@ -1,7 +1,7 @@
 [versions]
 kotlin = "2.2.21"
 
-fabric-loom = "1.13-SNAPSHOT"
+fabric-loom = "1.14-SNAPSHOT"
 fabric-loader = "0.18.1"
 fabric-kotlin = "1.13.7+kotlin.2.2.21"
 
