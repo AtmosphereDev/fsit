@@ -59,5 +59,7 @@ internal val configSchemas = setOf(
         "on_double_sneak.delay" migrateTo "on_sneak.delay",
     ) version 2,
 
-    setOf<MigrationSchema.Migration>() version 3
+    setOf<MigrationSchema.Migration>() version 3,
+
+    setOf<MigrationSchema.Migration>() version 4,
 )

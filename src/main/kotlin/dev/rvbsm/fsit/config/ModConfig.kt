@@ -12,7 +12,7 @@ import net.minecraft.block.Block
 import net.minecraft.registry.Registries
 import net.minecraft.registry.tag.BlockTags
 
-private const val CURRENT_VERSION = 3
+private const val CURRENT_VERSION = 4
 
 @OptIn(ExperimentalSerializationApi::class)
 @Serializable
@@ -41,6 +41,7 @@ data class ModConfig(
         var onUseRiding = config.onUse.riding
         var onUseRange = config.onUse.range
         var onUseCheckSuffocation = config.onUse.checkSuffocation
+        val onUseRequireEmptyMainHand = config.onUse.requireEmptyMainHand
         var onUseBlocks = config.onUse.blocks
 
         var onSneakSitting = config.onSneak.sitting
@@ -64,6 +65,7 @@ data class ModConfig(
                     sitting = onUseSitting,
                     riding = onUseRiding,
                     range = onUseRange,
+                    requireEmptyMainHand = onUseRequireEmptyMainHand,
                     checkSuffocation = onUseCheckSuffocation,
                     blocks = onUseBlocks,
                 ),
@@ -118,6 +120,8 @@ data class OnUse(
     val range: Long = 2,
     @YamlComment("Prevents players from sitting in places where they would suffocate.")
     val checkSuffocation: Boolean = true,
+    @YamlComment("Activate only when interacting with an empty main hand.")
+    val requireEmptyMainHand: Boolean = false,
     @Serializable(BlockSetSerializer::class)
     @YamlComment("List of blocks or block types (e.g., \"oak_log\", \"#logs\") that are available to sit on by interacting with them.")
     val blocks: RegistrySet<@Contextual Block> = registrySetOf(BlockTags.SLABS, BlockTags.STAIRS, BlockTags.LOGS)

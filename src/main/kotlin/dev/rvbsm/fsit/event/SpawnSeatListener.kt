@@ -23,6 +23,7 @@ import net.minecraft.util.shape.VoxelShapes
 import net.minecraft.world.World
 
 val SpawnSeatListener = PassedUseBlockCallback interact@{ player, _, hitResult ->
+    if (player.config.onUse.requireEmptyMainHand && player.mainHandStack.isEmpty) return@interact ActionResult.PASS;
     if (player.shouldCancelInteraction() || hitResult.side != Direction.UP) return@interact ActionResult.PASS
     if (!player.canSitOn(hitResult)) return@interact ActionResult.PASS
 
