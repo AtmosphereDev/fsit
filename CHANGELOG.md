@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.9.0
+
+### Features
+
+- New config option `require_empty_main_hand`. Thanks [#6](https://codeberg.org/rvbsm/fsit/issues/6)
+  and [#8](https://codeberg.org/rvbsm/fsit/issues/8)!
+
 ## v2.8.3
 
 **Mounts of Mayhem** drop
