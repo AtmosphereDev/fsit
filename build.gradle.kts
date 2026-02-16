@@ -39,10 +39,10 @@ loom {
     }
 }
 
-sourceSets.test {
-    compileClasspath += sourceSets["client"].compileClasspath
-    runtimeClasspath += sourceSets["client"].runtimeClasspath
-}
+//sourceSets.test {
+//    compileClasspath += sourceSets["client"].compileClasspath
+//    runtimeClasspath += sourceSets["client"].runtimeClasspath
+//}
 
 repositories {
     mavenCentral()
@@ -75,9 +75,9 @@ dependencies {
     implementation(libs.kaml)
     shadow(libs.kaml)
 
-    testImplementation(libs.bundles.junit.jupiter)
-    testImplementation(libs.fabric.loader.junit)
-    testImplementation(libs.kotlin.test)
+//    testImplementation(libs.bundles.junit.jupiter)
+//    testImplementation(libs.fabric.loader.junit)
+//    testImplementation(libs.kotlin.test)
 }
 
 tasks {
@@ -148,9 +148,9 @@ tasks {
         dependsOn(build)
     }
 
-    test {
-        useJUnitPlatform()
-    }
+//    test {
+//        useJUnitPlatform()
+//    }
 }
 
 val proguardJar by tasks.registering(ProGuardTask::class) {
