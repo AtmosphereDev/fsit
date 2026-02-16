@@ -101,6 +101,8 @@ tasks {
     }
 
     shadowJar {
+        from(jar)
+
         archiveClassifier = "all"
         destinationDirectory = devLibsPath
 
