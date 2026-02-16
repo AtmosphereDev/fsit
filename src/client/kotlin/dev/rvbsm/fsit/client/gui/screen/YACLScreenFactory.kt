@@ -98,6 +98,11 @@ val YACLScreenFactory = ConfigScreenFactory { parent ->
                 binding(configBuilder::onUseCheckSuffocation, ModConfig.Default.onUse.checkSuffocation)
                 descriptionBuilder { addDefaultText() }
             }
+            rootOptions.register("requireEmptyMainHand") {
+                controller = tickBox()
+                binding(configBuilder::onUseRequireEmptyMainHand, ModConfig.Default.onUse.requireEmptyMainHand)
+                descriptionBuilder { addDefaultText() }
+            }
 
             groups.register(
                 "blocks",

@@ -41,7 +41,7 @@ data class ModConfig(
         var onUseRiding = config.onUse.riding
         var onUseRange = config.onUse.range
         var onUseCheckSuffocation = config.onUse.checkSuffocation
-        val onUseRequireEmptyMainHand = config.onUse.requireEmptyMainHand
+        var onUseRequireEmptyMainHand = config.onUse.requireEmptyMainHand
         var onUseBlocks = config.onUse.blocks
 
         var onSneakSitting = config.onSneak.sitting
