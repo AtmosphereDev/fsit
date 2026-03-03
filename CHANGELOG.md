@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.9.1
+
+### Fixes
+
+- Fail sneak interaction on player movement (to fix speedbridging). Thanks [#9](https://codeberg.org/rvbsm/fsit/issues/9)
+
 ## v2.9.0
 
 ### Features
