@@ -96,6 +96,10 @@ public abstract class ServerPlayNetworkHandlerMixin implements RidingRequestHand
             return false;
         }
 
+        if (this.player.getMovement().lengthSquared() > 1.0e-6) {
+            return false;
+        }
+
         if (Util.getMeasuringTimeMs() - playerSneak.fsit$getLastSneakTime() <= sneakConfig.getDelay()) {
             final ModPose modPose;
             if (sneakConfig.getCrawling() && this.isPlayerNearGap()) {

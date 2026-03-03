@@ -25,6 +25,7 @@ val SneakListener = ClientCommandCallback { player, mode ->
 
         ClientCommandC2SPacket.Mode.RELEASE_SHIFT_KEY -> {
             if (player.hasVehicle() || !player.isOnGround) return@ClientCommandCallback
+            else if (player.movement.lengthSquared() > 1.0e-6) return@ClientCommandCallback
             else if (!player.config.onSneak.sitting && !player.config.onSneak.crawling) return@ClientCommandCallback
             else if (player.pitch < player.config.onSneak.minPitch) return@ClientCommandCallback
 
